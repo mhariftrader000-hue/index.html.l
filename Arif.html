@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+
+  <title>MH ARIF | TikTok</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050505;
+      --white: #ffffff;
+      --muted: #a7a7a7;
+      --pink: #fe2c55;
+      --cyan: #25f4ee;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: "Inter", sans-serif;
+      color: var(--white);
+      background: var(--bg);
+      overflow-x: hidden;
+    }
+
+    /* ================= BACKGROUND ================= */
+
+    .background {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: -10;
+      background:
+        radial-gradient(
+          circle at 50% 20%,
+          rgba(254, 44, 85, 0.14),
+          transparent 30%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          rgba(37, 244, 238, 0.12),
+          transparent 30%
+        ),
+        #050505;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .55;
+      animation: moveOrb 10s ease-in-out infinite alternate;
+    }
+
+    .orb.one {
+      width: 260px;
+      height: 260px;
+      background: var(--pink);
+      top: -100px;
+      left: -100px;
+    }
+
+    .orb.two {
+      width: 280px;
+      height: 280px;
+      background: var(--cyan);
+      right: -120px;
+      bottom: -100px;
+      animation-delay: 2s;
+    }
+
+    @keyframes moveOrb {
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+      to {
+        transform: translate(40px, -30px) scale(1.15);
+      }
+    }
+
+    /* ================= PARTICLES ================= */
+
+    .particles span {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: .35;
+      animation: particle 8s linear infinite;
+    }
+
+    .particles span:nth-child(1) {
+      left: 10%;
+      top: 80%;
+      animation-delay: 0s;
+    }
+
+    .particles span:nth-child(2) {
+      left: 25%;
+      top: 30%;
+      animation-delay: 2s;
+    }
+
+    .particles span:nth-child(3) {
+      left: 75%;
+      top: 20%;
+      animation-delay: 1s;
+    }
+
+    .particles span:nth-child(4) {
+      left: 90%;
+      top: 70%;
+      animation-delay: 3s;
+    }
+
+    .particles span:nth-child(5) {
+      left: 55%;
+      top: 90%;
+      animation-delay: 4s;
+    }
+
+    @keyframes particle {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+
+      20% {
+        opacity: .5;
+      }
+
+      100% {
+        transform: translateY(-300px);
+        opacity: 0;
+      }
+    }
+
+    /* ================= CONTAINER ================= */
+
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px 15px;
+    }
+
+    /* ================= CARD ================= */
+
+    .card {
+      width: min(100%, 430px);
+      padding: 38px 25px 28px;
+
+      position: relative;
+      text-align: center;
+
+      background: rgba(255,255,255,.055);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 32px;
+
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+
+      box-shadow:
+        0 30px 80px rgba(0,0,0,.6),
+        inset 0 1px 0 rgba(255,255,255,.08);
+
+      animation: cardEnter 1s cubic-bezier(.2,.8,.2,1);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(.94);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ================= TOP LABEL ================= */
+
+    .top-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      padding: 8px 13px;
+
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50px;
+
+      background: rgba(255,255,255,.05);
+
+      color: #ddd;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 12px var(--pink);
+      animation: blink 1.5s infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: .25;
+        transform: scale(.7);
+      }
+    }
+
+    /* ================= PROFILE ================= */
+
+    .profile-wrap {
+      width: 138px;
+      height: 138px;
+      margin: 27px auto 22px;
+
+      padding: 5px;
+
+      border-radius: 50%;
+
+      background:
+        conic-gradient(
+          var(--cyan),
+          var(--pink),
+          var(--cyan)
+        );
+
+      box-shadow:
+        0 0 25px rgba(254,44,85,.3),
+        0 0 45px rgba(37,244,238,.18);
+
+      animation: profileGlow 3s linear infinite;
+    }
+
+    @keyframes profileGlow {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .profile {
+      width: 100%;
+      height: 100%;
+
+      border-radius: 50%;
+
+      background:
+        radial-gradient(
+          circle at 50% 30%,
+          #303030,
+          #101010 65%
+        );
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 4px solid #080808;
+
+      transform: rotate(0deg);
+    }
+
+    /* Counter rotation */
+    .profile span {
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: -2px;
+    }
+
+    /* ================= NAME ================= */
+
+    .name-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: clamp(30px, 8vw, 40px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -1.5px;
+    }
+
+    .verified {
+      width: 20px;
+      height: 20px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: #20a9ff;
+      color: #fff;
+
+      font-size: 12px;
+      font-weight: 900;
+
+      box-shadow: 0 0 15px rgba(32,169,255,.45);
+    }
+
+    .username {
+      margin-top: 10px;
+      color: #aaa;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* ================= BIO ================= */
+
+    .bio {
+      max-width: 320px;
+      margin: 19px auto 22px;
+
+      color: #d2d2d2;
+
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* ================= STATS ================= */
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 42px;
+
+      margin: 20px 0 28px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 4px;
+      color: #888;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ================= BUTTON ================= */
+
+    .follow-btn {
+      width: 100%;
+      min-height: 60px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+
+      position: relative;
+
+      color: #fff;
+      text-decoration: none;
+
+      border-radius: 18px;
+
+      background: linear-gradient(
+        135deg,
+        #fe2c55,
+        #e90046
+      );
+
+      font-size: 16px;
+      font-weight: 800;
+
+      box-shadow:
+        0 12px 30px rgba(254,44,85,.25);
+
+      transition:
+        transform .25s ease,
+        box-shadow .25s ease;
+    }
+
+    .follow-btn::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+
+      border-radius: 17px;
+
+      background:
+        linear-gradient(
+          120deg,
+          rgba(255,255,255,.18),
+          transparent 45%
+        );
+
+      pointer-events: none;
+    }
+
+    .follow-btn:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 18px 40px rgba(254,44,85,.38);
+    }
+
+    .follow-btn:active {
+      transform: scale(.97);
+    }
+
+    .tiktok-logo {
+      position: relative;
+      width: 23px;
+      height: 27px;
+      font-size: 27px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    /* ================= SECOND BUTTON ================= */
+
+    .share-btn {
+      width: 100%;
+      min-height: 52px;
+
+      margin-top: 12px;
+
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 16px;
+
+      background: rgba(255,255,255,.055);
+      color: #ddd;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition: .25s;
+    }
+
+    .share-btn:hover {
+      background: rgba(255,255,255,.1);
+      transform: translateY(-2px);
+    }
+
+    /* ================= FOOTER ================= */
+
+    .footer {
+      margin-top: 25px;
+
+      color: #666;
+      font-size: 11px;
+      letter-spacing: .5px;
+    }
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 420px) {
+
+      .page {
+        padding: 15px;
+      }
+
+      .card {
+        padding: 32px 20px 24px;
+        border-radius: 28px;
+      }
+
+      .profile-wrap {
+        width: 125px;
+        height: 125px;
+      }
+
+      .stats {
+        gap: 28px;
+      }
+    }
+
+    @media (max-height: 700px) {
+
+      .page {
+        align-items: flex-start;
+        padding-top: 20px;
+      }
+
+      .card {
+        padding-top: 25px;
+      }
+
+      .profile-wrap {
+        margin-top: 18px;
+        margin-bottom: 16px;
+      }
+
+      .bio {
+        margin: 14px auto;
+      }
+
+      .stats {
+        margin: 16px 0 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+  </div>
+
+  <!-- Floating particles -->
+  <div class="particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <main class="page">
+
+    <section class="card">
+
+      <!-- Status -->
+      <div class="top-label">
+        <span class="live-dot"></span>
+        Official TikTok Profile
+      </div>
+
+      <!-- Profile -->
+      <div class="profile-wrap">
+        <div class="profile">
+          <span>MH</span>
+        </div>
+      </div>
+
+      <!-- Name -->
+      <div class="name-row">
+        <h1>MH ARIF</h1>
+        <div class="verified">✓</div>
+      </div>
+
+      <!-- Username -->
+      <div class="username">
+        @mharif_00
+      </div>
+
+      <!-- Bio -->
+      <p class="bio">
+        Welcome to my official profile.
+        Follow me on TikTok and stay connected.
+      </p>
+
+      <!-- Stats -->
+      <div class="stats">
+
+        <div class="stat">
+          <strong>19</strong>
+          <span>Age</span>
+        </div>
+
+        <div class="stat">
+          <strong>BD</strong>
+          <span>Based</span>
+        </div>
+
+        <div class="stat">
+          <strong>TikTok</strong>
+          <span>Platform</span>
+        </div>
+
+      </div>
+
+      <!-- Follow -->
+      <a
+        class="follow-btn"
+        href="https://vm.tiktok.com/ZS9BFrbbsTKXc-CEeBx/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="tiktok-logo">♪</span>
+        <span>Follow on TikTok</span>
+      </a>
+
+      <!-- Share -->
+      <button class="share-btn" onclick="shareProfile()">
+        ↗ Share Profile
+      </button>
+
+      <!-- Footer -->
+      <div class="footer">
+        © 2026 MH ARIF • All Rights Reserved
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+
+    function shareProfile() {
+
+      const shareData = {
+        title: "MH ARIF",
+        text: "Follow MH ARIF on TikTok",
+        url: "https://vm.tiktok.com/ZS9BFrbbsTKXc-CEeBx/"
+      };
+
+      if (navigator.share) {
+
+        navigator.share(shareData)
+          .catch(() => {});
+
+      } else {
+
+        navigator.clipboard.writeText(
+          "https://vm.tiktok.com/ZS9BFrbbsTKXc-CEeBx/"
+        );
+
+        alert("TikTok profile link copied!");
+
+      }
+
+    }
+
+  </script>
+
+</body>
+  </html>
